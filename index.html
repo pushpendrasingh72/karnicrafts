@@ -131,13 +131,13 @@
       <button class="menu-btn" data-bs-toggle="offcanvas" data-bs-target="#mnav" aria-label="Menu">&#9776;</button>
       <nav><a href="#shop">SHOP</a><a href="#collections">COLLECTIONS</a><a href="#story">OUR STORY</a></nav>
     </div>
-    <a href="#top" class="logo" aria-label="Karni Crafts home"><img src="/logo.png" alt="Karni Crafts" style="height:44px;width:auto;display:inline-block"></a>
+    <a href="#top" class="logo" aria-label="Karni Crafts home"><img src="logo.png" alt="Karni Crafts" style="height:44px;width:auto;display:inline-block"></a>
     <div class="right"><a href="#" class="wa-link"><span>CONCIERGE</span> &#9990;</a></div>
   </div>
 </header>
 
 <div class="offcanvas offcanvas-start" id="mnav" style="background:var(--paper)">
-  <div class="offcanvas-header"><span class="logo"><img src="/logo.png" alt="Karni Crafts" style="height:44px;width:auto;display:inline-block"></span><button class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-header"><span class="logo"><img src="logo.png" alt="Karni Crafts" style="height:44px;width:auto;display:inline-block"></span><button class="btn-close" data-bs-dismiss="offcanvas"></button></div>
   <div class="offcanvas-body serif fs-3">
     <a class="d-block mb-3" href="#shop" data-bs-dismiss="offcanvas">Shop</a>
     <a class="d-block mb-3" href="#collections" data-bs-dismiss="offcanvas">Collections</a>
@@ -154,9 +154,9 @@
     </div>
     <div class="hero-art"><div class="arch">
       <svg class="arch-line" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125V50A50 50 0 0 1 100 50V125" fill="none" stroke="#D9C193" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>
-      <img class="arch-img" src="/woman.jpg" alt="Woman packing green quilted Karni Crafts pouches">
-      <img class="pouch p1" src="/pouch-orangewave.webp" alt="">
-      <img class="pouch p2" src="/pouch-blue.webp" alt="">
+      <img class="arch-img" src="woman.jpg" alt="Woman packing green quilted Karni Crafts pouches">
+      <img class="pouch p1" src="pouch-orangewave.webp" alt="">
+      <img class="pouch p2" src="pouch-blue.webp" alt="">
       <div class="badge-sale"><small>NOW</small><b>&#8377;499</b><s>&#8377;799</s></div>
     </div></div>
   </div>
@@ -184,7 +184,7 @@
 <section class="story" id="story">
   <div class="container">
     <div class="row align-items-center g-5">
-      <div class="col-lg-6 order-lg-2"><img class="frame" src="/hearts.jpg" alt="Karni Crafts mint heart pouches" loading="lazy"></div>
+      <div class="col-lg-6 order-lg-2"><img class="frame" src="hearts.jpg" alt="Karni Crafts mint heart pouches" loading="lazy"></div>
       <div class="col-lg-6 order-lg-1">
         <h2>Small details,<br>made to be carried</h2>
         <p class="mt-4" style="max-width:46ch;color:var(--muted)">Karni Crafts makes quilted zip pouches in fresh block-print florals, waves and checks. Each one is padded for softness, finished with a striped zip trim, and made to be used every day or given as a gift.</p>
@@ -215,7 +215,7 @@
 <footer>
   <div class="container">
     <div class="row g-4">
-      <div class="col-md-5"><img src="/logo-light.png" alt="Karni Crafts" style="height:44px"><p class="mt-3" style="max-width:38ch">Quilted block-print pouches, delivered with care.</p></div>
+      <div class="col-md-5"><img src="logo-light.png" alt="Karni Crafts" style="height:44px"><p class="mt-3" style="max-width:38ch">Quilted block-print pouches, delivered with care.</p></div>
       <div class="col-6 col-md-3"><h5>Shop</h5><a class="d-block" href="#shop">All products</a><a class="d-block" href="#collections">Collections</a></div>
       <div class="col-6 col-md-4"><h5>Contact</h5><a class="d-block wa-link" href="#">Order on WhatsApp</a></div>
     </div>
@@ -250,7 +250,7 @@
 const WHATSAPP_NUMBER = "919999999999";   // country code ke saath, bina + ke
 const STORE = "Karni Crafts";
 const CUR = "₹";
-/* image: photo ka path/URL (jaise "/vase.jpg"). Khali ho to elegant placeholder dikhega. */
+/* image: photo ka path/URL (jaise "vase.jpg"). Khali ho to elegant placeholder dikhega. */
 const PRICE = 499;   // selling price
 const MRP = 799;     // compare-at (cut) price
 const PRODUCTS = [
@@ -258,9 +258,9 @@ const PRODUCTS = [
   "id": 1,
   "name": "Blue Garden Quilted Pouch",
   "cat": "Floral",
-  "": [
-   "/poster-blue.jpg",
-   "/blue.jpg"
+  "images": [
+   "poster-blue.jpg",
+   "blue.jpg"
   ],
   "tile": 1,
   "desc": "Sky-blue quilted pouch with a bold garden print and a striped zip trim. Room for makeup, cables and travel essentials. Lightweight, durable and roomy inside, with a smooth zip.",
@@ -270,9 +270,9 @@ const PRODUCTS = [
   "id": 2,
   "name": "Pink Bloom Block Print Pouch",
   "cat": "Block Print",
-  "": [
-   "/poster-pinkbloom.jpg",
-   "/pinkbloom.jpg"
+  "images": [
+   "poster-pinkbloom.jpg",
+   "pinkbloom.jpg"
   ],
   "tile": 1,
   "desc": "Block-print blooms in pink and green on a white quilted base, finished with an olive striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
@@ -282,9 +282,9 @@ const PRODUCTS = [
   "id": 3,
   "name": "Orange Wave Floral Pouch",
   "cat": "Wave",
-  "": [
-   "/poster-orangewave.jpg",
-   "/orangewave.jpg"
+  "images": [
+   "poster-orangewave.jpg",
+   "orangewave.jpg"
   ],
   "tile": 1,
   "desc": "Warm orange waves with red flowers and green leaves, quilted and trimmed with a yellow striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
@@ -294,9 +294,9 @@ const PRODUCTS = [
   "id": 4,
   "name": "Pink Gingham Pouch",
   "cat": "Check & Stripe",
-  "": [
-   "/poster-gingham.jpg",
-   "/gingham.jpg"
+  "images": [
+   "poster-gingham.jpg",
+   "gingham.jpg"
   ],
   "tile": 1,
   "desc": "A fresh pink check pattern, quilted for softness with a matching orange striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
@@ -306,9 +306,9 @@ const PRODUCTS = [
   "id": 5,
   "name": "Peach Booti Block Print Pouch",
   "cat": "Block Print",
-  "": [
-   "/poster-peach.jpg",
-   "/peach.jpg"
+  "images": [
+   "poster-peach.jpg",
+   "peach.jpg"
   ],
   "tile": 1,
   "desc": "Small teal and coral booti motifs on a peach quilted pouch with an orange striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
@@ -318,10 +318,10 @@ const PRODUCTS = [
   "id": 6,
   "name": "Green Wave Floral Pouch",
   "cat": "Wave",
-  "": [
-   "/wave-stack.jpg",
-   "/wave-single.jpg",
-   "/woman.jpg"
+  "images": [
+   "wave-stack.jpg",
+   "wave-single.jpg",
+   "woman.jpg"
   ],
   "tile": 0,
   "desc": "Sage-green waves with red poppies on white. Shown here in three sizes."
@@ -330,9 +330,9 @@ const PRODUCTS = [
   "id": 7,
   "name": "Pink Toucan Pouch",
   "cat": "Floral",
-  "": [
-   "/toucan-stack.jpg",
-   "/toucan-single.jpg"
+  "images": [
+   "toucan-stack.jpg",
+   "toucan-single.jpg"
   ],
   "tile": 0,
   "desc": "Tropical toucan and palm print on pink, with a bright striped zip trim. Shown here in three sizes."
@@ -341,9 +341,9 @@ const PRODUCTS = [
   "id": 8,
   "name": "Hydrangea Bloom Pouch",
   "cat": "Floral",
-  "": [
-   "/hydrangea-stack.jpg",
-   "/hydrangea-flat.jpg"
+  "images": [
+   "hydrangea-stack.jpg",
+   "hydrangea-flat.jpg"
   ],
   "tile": 0,
   "desc": "Blue, purple and pink hydrangea print with a butterfly detail. Shown here in three sizes."
@@ -352,8 +352,8 @@ const PRODUCTS = [
   "id": 9,
   "name": "Mint Heart Stripe Pouch",
   "cat": "Check & Stripe",
-  "": [
-   "/hearts.jpg"
+  "images": [
+   "hearts.jpg"
   ],
   "tile": 0,
   "desc": "Mint stripes with little red hearts, quilted and zipped. A sweet gifting pick."
@@ -365,7 +365,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>CUR+n.toLocaleString("en-IN");
 const wa=t=>"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(t);
 const off=Math.round((MRP-PRICE)/MRP*100);
-const img=(p,i=0,c="")=>`<img ${c?`class="${c}" `:""}src="${p.[i]}" alt="${p.name}" loading="lazy">`;
+const img=(p,i=0,c="")=>`<img ${c?`class="${c}" `:""}src="${p.images[i]}" alt="${p.name}" loading="lazy">`;
 const priceHTML=q=>`<span class="now">${fmt(PRICE*q)}</span><s class="was">${fmt(MRP*q)}</s>`;
 const cats=[...new Set(PRODUCTS.map(p=>p.cat))];
 const COLL={"Floral":8,"Block Print":2,"Wave":6,"Check & Stripe":9};
@@ -376,7 +376,7 @@ function drawFilters(){$("#filters").innerHTML=["All",...cats].map(c=>`<button c
 function drawGrid(){
   const list=PRODUCTS.filter(p=>active==="All"||p.cat===active);
   $("#grid").innerHTML=list.map(p=>`<div class="col-6 col-lg-3"><div class="card-p" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}">
-    <div class="img">${img(p,p.main||0)}${p.main?"":(p.[1]?img(p,1,"alt"):"")}<span class="tag">Save ${off}%</span><div class="quick">Quick view</div></div>
+    <div class="img">${img(p,p.main||0)}${p.main?"":(p.images[1]?img(p,1,"alt"):"")}<span class="tag">Save ${off}%</span><div class="quick">Quick view</div></div>
     <h3>${p.name}</h3><div class="meta">${p.cat}</div><div class="price">${priceHTML(1)}</div></div></div>`).join("");
 }
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;active=b.dataset.cat;drawFilters();drawGrid()});
@@ -386,7 +386,7 @@ let cur=null,q=1;
 function showImg(i){$("#qImg").innerHTML=img(cur,i);document.querySelectorAll("#qThumbs button").forEach((b,k)=>b.classList.toggle("on",k===i))}
 function openQ(id){
   cur=PRODUCTS.find(p=>p.id===id);q=1;
-  $("#qThumbs").innerHTML=cur..length>1?cur..map((s,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join(""):"";
+  $("#qThumbs").innerHTML=cur.images.length>1?cur.images.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join(""):"";
   showImg(0);$("#qCat").textContent=cur.cat;$("#qName").textContent=cur.name;$("#qDesc").textContent=cur.desc;upd();modal.show();
 }
 function upd(){$("#qNum").textContent=q;$("#qPrice").innerHTML=priceHTML(q)+`<span class="off">Save ${off}%</span>`}
