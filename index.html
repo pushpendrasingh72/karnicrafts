@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karni Crafts | Block-print Quilted Pouches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{--ink:#17120F;--paper:#FCFBF9;--gold:#A8803F;--gold-soft:#D9C193;--stone:#EFEAE4;--line:#E4DED6;--muted:#6F665E;--oxblood:#3A1018;}
+  *{border-radius:0 !important}
+  body{font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);background:var(--paper);letter-spacing:.02em}
+  h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:0}
+  a{color:inherit;text-decoration:none}
+  .announce{background:var(--ink);color:var(--gold-soft);font-size:.8rem;text-align:center;padding:.55rem 1rem;letter-spacing:.12em}
+  header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+  .hdr nav a{margin-right:1.7rem;font-size:.9rem;letter-spacing:.1em;position:relative}
+  .hdr nav a:hover{color:var(--gold)}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;letter-spacing:.14em;text-align:center}
+  .logo small{display:block;font-family:'Jost';font-size:.6rem;letter-spacing:.42em;color:var(--gold);margin-top:-4px}
+  .hdr .right{text-align:right;font-size:.9rem;letter-spacing:.1em}
+  .menu-btn{display:none;background:none;border:0;font-size:1.5rem;padding:0}
+  @media(max-width:767px){.hdr nav{display:none}.menu-btn{display:block}.logo{font-size:1.5rem}.hdr .right span{display:none}}
+
+  .hero{background:var(--oxblood);color:#F4ECE0;position:relative;overflow:hidden}
+  .hero .wrap{min-height:78vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem}
+  .hero h1{font-size:clamp(2.8rem,6.5vw,5.6rem);line-height:1.02;font-weight:400}
+  .hero h1 em{color:var(--gold-soft)}
+  .hero p{max-width:40ch;color:#d9c9bd;margin:1.6rem 0 2.2rem;font-size:1.05rem}
+  .hero-art{display:flex;justify-content:center;align-items:flex-end;height:100%;padding-top:2rem}
+  .hero-art svg{width:min(380px,90%);height:auto}
+  @media(max-width:767px){.hero .wrap{grid-template-columns:1fr;min-height:auto;padding:3rem 20px 0}.hero-art svg{width:70%}}
+  .btn-lux{display:inline-block;border:1px solid currentColor;background:transparent;color:inherit;padding:.95rem 2.4rem;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;transition:background .25s,color .25s,border-color .25s;cursor:pointer}
+  .btn-lux:hover{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--ink)}
+  .btn-solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn-solid:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn:focus-visible,.btn-lux:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  section{padding:5.5rem 0}
+  .sec-head{text-align:center;margin-bottom:3.2rem}
+  .sec-head h2{font-size:clamp(2rem,4vw,3rem)}
+  .sec-head p{color:var(--muted);max-width:50ch;margin:.8rem auto 0}
+
+  .coll{position:relative;display:block;aspect-ratio:3/4;overflow:hidden}
+  .coll .tile{position:absolute;inset:0;transition:transform .8s}
+  .coll:hover .tile{transform:scale(1.04)}
+  .coll .lbl{position:absolute;left:0;right:0;bottom:0;padding:1.4rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));font-family:'Cormorant Garamond',serif;font-size:1.6rem}
+
+  .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 2rem;margin-bottom:2.8rem}
+  .filters button{background:none;border:0;padding:.3rem 0;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent}
+  .filters button.on,.filters button:hover{color:var(--ink);border-color:var(--gold)}
+
+  .card-p{cursor:pointer}
+  .card-p .img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--stone)}
+  .card-p .img>svg,.card-p .img>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s}
+  .card-p:hover .img>svg,.card-p:hover .img>img{transform:scale(1.05)}
+  .card-p .quick{position:absolute;left:0;right:0;bottom:0;background:rgba(252,251,249,.94);text-align:center;padding:.85rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;transform:translateY(101%);transition:transform .35s}
+  .card-p:hover .quick{transform:none}
+  @media(hover:none){.card-p .quick{transform:none}}
+  .tag{position:absolute;top:.8rem;left:.8rem;background:var(--ink);color:var(--gold-soft);font-size:.65rem;letter-spacing:.2em;padding:.3rem .6rem;text-transform:uppercase}
+  .card-p h3{font-size:1.35rem;margin:1rem 0 .15rem}
+  .card-p .meta{color:var(--muted);font-size:.85rem}
+  .card-p .price{margin-top:.3rem;font-size:.95rem;letter-spacing:.06em}
+
+  .story{background:var(--stone)}
+  .story h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1}
+  .story .frame{aspect-ratio:3/2;width:100%;object-fit:cover;display:block}
+  .promise{text-align:center;padding:0 1rem}
+  .promise h4{font-size:1.5rem;margin:.9rem 0 .4rem}
+  .promise p{color:var(--muted);font-size:.95rem;margin:0}
+  .promise svg{width:38px;height:38px;stroke:var(--gold);fill:none;stroke-width:1.2}
+
+  .cta{background:var(--ink);color:#EADFD0;text-align:center}
+  .cta h2{font-size:clamp(2rem,4vw,3rem)}
+  footer{background:var(--ink);color:#a89f95;padding:3.5rem 0 2rem;border-top:1px solid #2b241f;font-size:.9rem}
+  footer h5{font-family:'Cormorant Garamond',serif;color:#EADFD0;font-size:1.3rem}
+  footer a:hover{color:var(--gold-soft)}
+
+  .modal-content{background:var(--paper);border:0}
+  .modal .img{aspect-ratio:1159/1358;background:var(--stone)}
+  .modal .img svg,.modal .img img{width:100%;height:100%;object-fit:cover;display:block}
+  .qty{display:inline-flex;border:1px solid var(--line);align-items:center}
+  .qty button{background:none;border:0;width:44px;height:44px;font-size:1.2rem}
+  .qty span{min-width:36px;text-align:center}
+  .wa-float{position:fixed;right:20px;bottom:20px;background:#1FA855;color:#fff;padding:.8rem 1.3rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  @media(prefers-reduced-motion:reduce){*{transition:none !important}}
+.hero-art{align-items:center !important}
+  .hero{background:radial-gradient(55% 75% at 72% 55%,rgba(217,193,147,.30),transparent 70%),radial-gradient(70% 90% at 0% 0%,#7B1A28,transparent 62%),linear-gradient(135deg,#2E0A11,#4A1019 55%,#260810)}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.11;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D9C193' stroke-width='1'%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Cpath d='M48 34c5 5 5 9 0 14-5-5-5-9 0-14zM48 62c5-5 5-9 0-14-5 5-5 9 0 14zM34 48c5-5 9-5 14 0-5 5-9 5-14 0zM62 48c-5 5-9 5-14 0 5-5 9-5 14 0z'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='2' fill='%23D9C193'/%3E%3Ccircle cx='96' cy='0' r='2' fill='%23D9C193'/%3E%3Ccircle cx='0' cy='96' r='2' fill='%23D9C193'/%3E%3Ccircle cx='96' cy='96' r='2' fill='%23D9C193'/%3E%3C/svg%3E")}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#D9C193,transparent)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero-art{padding:3.2rem 0 3.6rem}
+  .hero-art .arch{position:relative;width:min(400px,76%)}
+  .arch-img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:inset(0 round 999px 999px 0 0);box-shadow:none}
+  .arch-line{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px);overflow:visible}
+  .pouch{position:absolute;height:auto;filter:drop-shadow(0 16px 14px rgba(0,0,0,.4))}
+  .pouch.p1{width:33%;left:-17%;bottom:-4%;transform:rotate(-9deg)}
+  .pouch.p2{width:31%;right:-15%;bottom:3%;transform:rotate(8deg)}
+  .badge-sale{position:absolute;top:2.2rem;left:-3.2rem;width:104px;height:104px;border-radius:50% !important;background:var(--gold-soft);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);font-family:'Cormorant Garamond',serif;line-height:1;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .badge-sale small{font-family:'Jost';font-size:.6rem;letter-spacing:.25em}.badge-sale b{font-size:1.9rem;font-weight:600;margin:.1rem 0}.badge-sale s{font-size:.95rem;opacity:.65}
+  @media(max-width:767px){.hero-art{padding:1.5rem 0 3.4rem}.hero-art .arch{width:70%}.badge-sale{left:-2.2rem;width:86px;height:86px}.badge-sale b{font-size:1.5rem}.pouch.p1{left:-22%}.pouch.p2{right:-20%}}
+  .logo img{display:block}
+  .coll .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .card-p .img .alt{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+  .card-p:hover .alt{opacity:1}
+  .was{color:var(--muted);margin-left:.45rem;font-size:.9em}.now{color:var(--oxblood);font-weight:500}
+  .off{margin-left:.6rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+  .thumbs{display:flex;gap:.5rem;padding:.6rem}.thumbs button{width:64px;height:64px;padding:0;border:1px solid var(--line);background:none}.thumbs button.on{border-color:var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  .marq{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden;padding:1rem 0;white-space:nowrap}
+  .marq .track{display:inline-block;animation:mq 38s linear infinite}
+  .marq span{font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin:0 1.6rem;color:var(--oxblood)}
+  .marq i{color:var(--gold);font-style:normal}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marq .track{animation:none}}
+  .posters{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.2rem;-webkit-overflow-scrolling:touch}
+  .posters .poster{flex:0 0 min(360px,84vw);scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;box-shadow:0 10px 30px rgba(40,20,10,.12);transition:transform .4s}
+  .posters .poster:hover{transform:translateY(-4px)}
+  .posters .poster img{width:100%;height:auto;display:block}
+  .posters::-webkit-scrollbar{height:6px}.posters::-webkit-scrollbar-thumb{background:var(--gold-soft)}
+</style>
+</head>
+<body>
+
+<div class="announce">ALL POUCHES &#8377;499 &nbsp;|&nbsp; WAS &#8377;799 &nbsp;|&nbsp; ORDER DIRECTLY ON WHATSAPP</div>
+
+<header class="site">
+  <div class="container hdr">
+    <div>
+      <button class="menu-btn" data-bs-toggle="offcanvas" data-bs-target="#mnav" aria-label="Menu">&#9776;</button>
+      <nav><a href="#shop">SHOP</a><a href="#collections">COLLECTIONS</a><a href="#story">OUR STORY</a></nav>
+    </div>
+    <a href="#top" class="logo" aria-label="Karni Crafts home"><img src="/logo.png" alt="Karni Crafts" style="height:44px;width:auto;display:inline-block"></a>
+    <div class="right"><a href="#" class="wa-link"><span>CONCIERGE</span> &#9990;</a></div>
+  </div>
+</header>
+
+<div class="offcanvas offcanvas-start" id="mnav" style="background:var(--paper)">
+  <div class="offcanvas-header"><span class="logo"><img src="/logo.png" alt="Karni Crafts" style="height:44px;width:auto;display:inline-block"></span><button class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body serif fs-3">
+    <a class="d-block mb-3" href="#shop" data-bs-dismiss="offcanvas">Shop</a>
+    <a class="d-block mb-3" href="#collections" data-bs-dismiss="offcanvas">Collections</a>
+    <a class="d-block mb-3" href="#story" data-bs-dismiss="offcanvas">Our Story</a>
+  </div>
+</div>
+
+<div class="hero" id="top">
+  <div class="container wrap">
+    <div>
+      <h1>Quilted pouches in blooms and block prints</h1>
+      <p>Soft, zip-top pouches for makeup, travel and gifting. Every design is now &#8377;499, down from &#8377;799.</p>
+      <a href="#shop" class="btn-lux">Shop the collection</a>
+    </div>
+    <div class="hero-art"><div class="arch">
+      <svg class="arch-line" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125V50A50 50 0 0 1 100 50V125" fill="none" stroke="#D9C193" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>
+      <img class="arch-img" src="/woman.jpg" alt="Woman packing green quilted Karni Crafts pouches">
+      <img class="pouch p1" src="/pouch-orangewave.webp" alt="">
+      <img class="pouch p2" src="/pouch-blue.webp" alt="">
+      <div class="badge-sale"><small>NOW</small><b>&#8377;499</b><s>&#8377;799</s></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="marq" aria-hidden="true"><div class="track"><span>ALL POUCHES &#8377;499</span><i>&#10022;</i><span>WAS &#8377;799</span><i>&#10022;</i><span>BLOCK PRINT DESIGNS</span><i>&#10022;</i><span>QUILTED &amp; ZIPPED</span><i>&#10022;</i><span>ORDER ON WHATSAPP</span><i>&#10022;</i><span>ALL POUCHES &#8377;499</span><i>&#10022;</i><span>WAS &#8377;799</span><i>&#10022;</i><span>BLOCK PRINT DESIGNS</span><i>&#10022;</i><span>QUILTED &amp; ZIPPED</span><i>&#10022;</i><span>ORDER ON WHATSAPP</span><i>&#10022;</i><span>ALL POUCHES &#8377;499</span><i>&#10022;</i><span>WAS &#8377;799</span><i>&#10022;</i><span>BLOCK PRINT DESIGNS</span><i>&#10022;</i><span>QUILTED &amp; ZIPPED</span><i>&#10022;</i><span>ORDER ON WHATSAPP</span><i>&#10022;</i><span>ALL POUCHES &#8377;499</span><i>&#10022;</i><span>WAS &#8377;799</span><i>&#10022;</i><span>BLOCK PRINT DESIGNS</span><i>&#10022;</i><span>QUILTED &amp; ZIPPED</span><i>&#10022;</i><span>ORDER ON WHATSAPP</span><i>&#10022;</i></div></div>
+
+<section id="collections">
+  <div class="container">
+    <div class="sec-head"><h2>Shop by collection</h2><p>Four looks, one soft quilted pouch.</p></div>
+    <div class="row g-3" id="collRow"></div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head"><h2>The collection</h2></div>
+    <div class="filters" id="filters"></div>
+    <div class="row g-4 g-lg-5" id="grid"></div>
+  </div>
+</section>
+
+<section id="details" style="background:var(--paper)"><div class="container"><div class="sec-head"><h2>Details you will love</h2><p>Smooth zips, roomy insides and block-print fabric. Tap a pouch to order.</p></div></div><div class="container"><div class="posters" id="posters"></div></div></section>
+
+<section class="story" id="story">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 order-lg-2"><img class="frame" src="/hearts.jpg" alt="Karni Crafts mint heart pouches" loading="lazy"></div>
+      <div class="col-lg-6 order-lg-1">
+        <h2>Small details,<br>made to be carried</h2>
+        <p class="mt-4" style="max-width:46ch;color:var(--muted)">Karni Crafts makes quilted zip pouches in fresh block-print florals, waves and checks. Each one is padded for softness, finished with a striped zip trim, and made to be used every day or given as a gift.</p>
+        <a href="#shop" class="btn-lux btn-solid mt-3">Explore pieces</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-md-4 promise"><svg viewBox="0 0 40 40"><path d="M8 34c0-14 6-24 12-28 6 4 12 14 12 28z"/><path d="M20 6v28"/></svg><h4>Block-print designs</h4><p>Florals, waves and checks in fresh, bright colours.</p></div>
+      <div class="col-md-4 promise"><svg viewBox="0 0 40 40"><rect x="7" y="16" width="26" height="18"/><path d="M7 16l13-9 13 9M20 16v18"/></svg><h4>Quilted and zipped</h4><p>Soft padded pouches with a sturdy zip and fabric pull.</p></div>
+      <div class="col-md-4 promise"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M12 22l5 5 11-12"/></svg><h4>Personal service</h4><p>Order and ask questions directly on WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Looking for something specific?</h2>
+    <p class="mt-3 mb-4" style="color:#b9ad9f">Message us on WhatsApp for designs, sizes and bulk enquiries.</p>
+    <a href="#" class="btn-lux wa-link">Chat on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5"><img src="/logo-light.png" alt="Karni Crafts" style="height:44px"><p class="mt-3" style="max-width:38ch">Quilted block-print pouches, delivered with care.</p></div>
+      <div class="col-6 col-md-3"><h5>Shop</h5><a class="d-block" href="#shop">All products</a><a class="d-block" href="#collections">Collections</a></div>
+      <div class="col-6 col-md-4"><h5>Contact</h5><a class="d-block wa-link" href="#">Order on WhatsApp</a></div>
+    </div>
+    <div class="mt-5 pt-3" style="border-top:1px solid #2b241f">&copy; <span id="yr"></span> Karni Crafts. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float wa-link">WhatsApp</a>
+
+<div class="modal fade" id="qv" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" style="z-index:5" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="row g-0">
+        <div class="col-md-6"><div class="img" id="qImg"></div><div class="thumbs" id="qThumbs"></div></div>
+        <div class="col-md-6 p-4 p-md-5 d-flex flex-column justify-content-center">
+          <div class="meta" id="qCat" style="color:var(--gold);letter-spacing:.2em;font-size:.75rem;text-transform:uppercase"></div>
+          <h3 class="serif" id="qName" style="font-size:2.2rem"></h3>
+          <div id="qPrice" class="mb-3" style="font-size:1.2rem"></div>
+          <p id="qDesc" style="color:var(--muted)"></p>
+          <div class="qty my-3 align-self-start"><button id="qMinus" aria-label="Decrease">&minus;</button><span id="qNum">1</span><button id="qPlus" aria-label="Increase">+</button></div>
+          <button class="btn-lux btn-solid w-100" id="qBuy">Buy on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ============ SETTINGS: apna data yahan badlein ============ */
+const WHATSAPP_NUMBER = "919999999999";   // country code ke saath, bina + ke
+const STORE = "Karni Crafts";
+const CUR = "₹";
+/* image: photo ka path/URL (jaise "/vase.jpg"). Khali ho to elegant placeholder dikhega. */
+const PRICE = 499;   // selling price
+const MRP = 799;     // compare-at (cut) price
+const PRODUCTS = [
+ {
+  "id": 1,
+  "name": "Blue Garden Quilted Pouch",
+  "cat": "Floral",
+  "": [
+   "/poster-blue.jpg",
+   "/blue.jpg"
+  ],
+  "tile": 1,
+  "desc": "Sky-blue quilted pouch with a bold garden print and a striped zip trim. Room for makeup, cables and travel essentials. Lightweight, durable and roomy inside, with a smooth zip.",
+  "main": 1
+ },
+ {
+  "id": 2,
+  "name": "Pink Bloom Block Print Pouch",
+  "cat": "Block Print",
+  "": [
+   "/poster-pinkbloom.jpg",
+   "/pinkbloom.jpg"
+  ],
+  "tile": 1,
+  "desc": "Block-print blooms in pink and green on a white quilted base, finished with an olive striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
+  "main": 1
+ },
+ {
+  "id": 3,
+  "name": "Orange Wave Floral Pouch",
+  "cat": "Wave",
+  "": [
+   "/poster-orangewave.jpg",
+   "/orangewave.jpg"
+  ],
+  "tile": 1,
+  "desc": "Warm orange waves with red flowers and green leaves, quilted and trimmed with a yellow striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
+  "main": 1
+ },
+ {
+  "id": 4,
+  "name": "Pink Gingham Pouch",
+  "cat": "Check & Stripe",
+  "": [
+   "/poster-gingham.jpg",
+   "/gingham.jpg"
+  ],
+  "tile": 1,
+  "desc": "A fresh pink check pattern, quilted for softness with a matching orange striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
+  "main": 1
+ },
+ {
+  "id": 5,
+  "name": "Peach Booti Block Print Pouch",
+  "cat": "Block Print",
+  "": [
+   "/poster-peach.jpg",
+   "/peach.jpg"
+  ],
+  "tile": 1,
+  "desc": "Small teal and coral booti motifs on a peach quilted pouch with an orange striped zip. Lightweight, durable and roomy inside, with a smooth zip.",
+  "main": 1
+ },
+ {
+  "id": 6,
+  "name": "Green Wave Floral Pouch",
+  "cat": "Wave",
+  "": [
+   "/wave-stack.jpg",
+   "/wave-single.jpg",
+   "/woman.jpg"
+  ],
+  "tile": 0,
+  "desc": "Sage-green waves with red poppies on white. Shown here in three sizes."
+ },
+ {
+  "id": 7,
+  "name": "Pink Toucan Pouch",
+  "cat": "Floral",
+  "": [
+   "/toucan-stack.jpg",
+   "/toucan-single.jpg"
+  ],
+  "tile": 0,
+  "desc": "Tropical toucan and palm print on pink, with a bright striped zip trim. Shown here in three sizes."
+ },
+ {
+  "id": 8,
+  "name": "Hydrangea Bloom Pouch",
+  "cat": "Floral",
+  "": [
+   "/hydrangea-stack.jpg",
+   "/hydrangea-flat.jpg"
+  ],
+  "tile": 0,
+  "desc": "Blue, purple and pink hydrangea print with a butterfly detail. Shown here in three sizes."
+ },
+ {
+  "id": 9,
+  "name": "Mint Heart Stripe Pouch",
+  "cat": "Check & Stripe",
+  "": [
+   "/hearts.jpg"
+  ],
+  "tile": 0,
+  "desc": "Mint stripes with little red hearts, quilted and zipped. A sweet gifting pick."
+ }
+];
+/* ============================================================ */
+
+const $=s=>document.querySelector(s);
+const fmt=n=>CUR+n.toLocaleString("en-IN");
+const wa=t=>"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(t);
+const off=Math.round((MRP-PRICE)/MRP*100);
+const img=(p,i=0,c="")=>`<img ${c?`class="${c}" `:""}src="${p.[i]}" alt="${p.name}" loading="lazy">`;
+const priceHTML=q=>`<span class="now">${fmt(PRICE*q)}</span><s class="was">${fmt(MRP*q)}</s>`;
+const cats=[...new Set(PRODUCTS.map(p=>p.cat))];
+const COLL={"Floral":8,"Block Print":2,"Wave":6,"Check & Stripe":9};
+$("#collRow").innerHTML=cats.map(c=>{const p=PRODUCTS.find(x=>x.id===COLL[c])||PRODUCTS.find(x=>x.cat===c);
+  return `<div class="col-6 col-lg-3"><a class="coll" href="#shop" data-cat="${c}"><div class="tile">${img(p,p.tile||0)}</div><div class="lbl">${c}</div></a></div>`}).join("");
+let active="All";
+function drawFilters(){$("#filters").innerHTML=["All",...cats].map(c=>`<button class="${c===active?'on':''}" data-cat="${c}">${c}</button>`).join("")}
+function drawGrid(){
+  const list=PRODUCTS.filter(p=>active==="All"||p.cat===active);
+  $("#grid").innerHTML=list.map(p=>`<div class="col-6 col-lg-3"><div class="card-p" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}">
+    <div class="img">${img(p,p.main||0)}${p.main?"":(p.[1]?img(p,1,"alt"):"")}<span class="tag">Save ${off}%</span><div class="quick">Quick view</div></div>
+    <h3>${p.name}</h3><div class="meta">${p.cat}</div><div class="price">${priceHTML(1)}</div></div></div>`).join("");
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;active=b.dataset.cat;drawFilters();drawGrid()});
+$("#collRow").addEventListener("click",e=>{const a=e.target.closest("a[data-cat]");if(!a)return;active=a.dataset.cat;drawFilters();drawGrid()});
+const modal=new bootstrap.Modal($("#qv"));
+let cur=null,q=1;
+function showImg(i){$("#qImg").innerHTML=img(cur,i);document.querySelectorAll("#qThumbs button").forEach((b,k)=>b.classList.toggle("on",k===i))}
+function openQ(id){
+  cur=PRODUCTS.find(p=>p.id===id);q=1;
+  $("#qThumbs").innerHTML=cur..length>1?cur..map((s,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join(""):"";
+  showImg(0);$("#qCat").textContent=cur.cat;$("#qName").textContent=cur.name;$("#qDesc").textContent=cur.desc;upd();modal.show();
+}
+function upd(){$("#qNum").textContent=q;$("#qPrice").innerHTML=priceHTML(q)+`<span class="off">Save ${off}%</span>`}
+$("#qThumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showImg(+b.dataset.i)});
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card-p");if(c)openQ(+c.dataset.id)});
+$("#grid").addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".card-p");if(c)openQ(+c.dataset.id)}});
+$("#qPlus").onclick=()=>{q=Math.min(q+1,20);upd()};
+$("#qMinus").onclick=()=>{q=Math.max(q-1,1);upd()};
+$("#qBuy").onclick=()=>{
+  const msg=`Hello ${STORE}, I would like to order:\n\nProduct: ${cur.name}\nQuantity: ${q}\nPrice: ${fmt(PRICE)} each (MRP ${fmt(MRP)})\nTotal: ${fmt(PRICE*q)}\n\nPlease confirm availability and delivery details.`;
+  window.open(wa(msg),"_blank","noopener");
+};
+document.querySelectorAll(".wa-link").forEach(a=>{a.href=wa("Hello "+STORE+", I would like to know more about your pouches.");a.target="_blank";a.rel="noopener"});
+$("#yr").textContent=new Date().getFullYear();
+$("#posters").innerHTML=PRODUCTS.filter(p=>p.main).map(p=>`<button type="button" class="poster" data-id="${p.id}" aria-label="View ${p.name}">${img(p,0)}</button>`).join("");
+$("#posters").addEventListener("click",e=>{const b=e.target.closest(".poster");if(b)openQ(+b.dataset.id)});
+drawFilters();drawGrid();
+</script>
+</body>
+</html>
